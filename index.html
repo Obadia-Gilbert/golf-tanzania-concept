@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Golf Tanzania — Website concept</title>
+<meta name="description" content="Tournaments, beginner sessions and golf equipment from a community growing the game across Tanzania.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F2A1F;          /* deep fairway at dusk */
+  --fairway:#2F6B3A;
+  --gold:#C99A2E;         /* acacia gold from their crest */
+  --gold-soft:#F2E3B8;
+  --sky:#1C9AD6;          /* Tanzania flag blue, used for interaction */
+  --paper:#F6F8F3;
+  --line:rgba(15,42,31,.14);
+  --muted:#53665C;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Instrument Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fairway)}
+h2.title{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5vw,4rem);line-height:.95;letter-spacing:-.03em;margin:.4em 0 .3em}
+.lede{color:var(--muted);max-width:56ch;font-size:1.08rem}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:.5em;border:0;border-radius:999px;padding:.85em 1.4em;font-weight:600;text-decoration:none;transition:transform .15s,background .2s,color .2s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:#ddb04a}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--fairway)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.26)}
+.btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.demo-tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;background:var(--gold-soft);color:#6b5114;padding:.2em .55em;border-radius:4px;vertical-align:middle}
+
+/* ---------- NAV ---------- */
+.concept-bar{position:fixed;inset:0 0 auto 0;height:30px;z-index:55;background:var(--gold);color:var(--ink);font:600 .72rem/30px var(--mono);letter-spacing:.02em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}
+.concept-bar .short{display:none}
+@media (max-width:640px){.concept-bar .long{display:none}.concept-bar .short{display:inline}.concept-bar{font-size:.66rem;padding:0 8px}}
+.nav{position:fixed;inset:30px 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(246,248,243,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;text-decoration:none;font-family:var(--display);font-weight:800;letter-spacing:-.01em;color:#fff}
+.nav.solid .brand{color:var(--ink)}
+.brand small{display:block;font-family:var(--mono);font-weight:400;font-size:.58rem;letter-spacing:.2em;opacity:.75}
+.crest{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px var(--gold)}
+.nav ul{display:flex;gap:22px;list-style:none;margin-left:auto}
+.nav ul a{text-decoration:none;font-weight:500;color:#fff;opacity:.9}
+.nav.solid ul a{color:var(--ink)}
+.nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.lang{display:flex;border:1px solid rgba(255,255,255,.5);border-radius:999px;overflow:hidden}
+.nav.solid .lang{border-color:var(--line)}
+.lang button{background:none;border:0;padding:.35em .8em;font-family:var(--mono);font-size:.75rem;color:#fff}
+.nav.solid .lang button{color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--ink)!important}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.5rem}
+.nav.solid .menu-btn{color:var(--ink)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;color:#fff;
+  background:linear-gradient(180deg,#7FB7D6 0%,#BFD7DC 45%,#EEDFC3 70%,#EEDFC3 100%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(15,42,31,.35) 0%,rgba(15,42,31,0) 25%,rgba(15,42,31,0) 50%,rgba(15,42,31,.78) 100%),
+  radial-gradient(ellipse 70% 60% at 15% 85%,rgba(15,42,31,.55),rgba(15,42,31,0) 70%)}
+.hero-ui{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:1.3fr 1fr;align-items:end;gap:32px;padding:0 max(20px,calc((100vw - 1200px)/2)) 48px;pointer-events:none}
+.hero-ui > *{pointer-events:auto}
+.hero h1{font-family:var(--display);font-weight:800;line-height:.86;letter-spacing:-.045em;font-size:clamp(3.2rem,9vw,8.4rem)}
+.hero h1 .sw{display:block;font-weight:400;font-size:.42em;letter-spacing:-.02em;color:var(--gold-soft);margin-top:.25em;line-height:1}
+.hero .eyebrow{color:#fff;margin-bottom:18px;text-shadow:0 1px 8px rgba(15,42,31,.6)}
+.hero h1,.hero p.sub{text-shadow:0 2px 18px rgba(15,42,31,.35)}
+.hero p.sub{max-width:44ch;margin:22px 0 26px;font-size:1.08rem;opacity:.92}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.next-card{justify-self:end;width:min(380px,100%);background:rgba(15,42,31,.62);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:20px 22px}
+.next-card .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+.next-card h3{font-family:var(--display);font-size:1.45rem;line-height:1.1;margin:.35em 0 .2em}
+.next-card .meta{font-size:.9rem;opacity:.85}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.count div{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 0;text-align:center}
+.count b{display:block;font-family:var(--mono);font-size:1.5rem;font-weight:600}
+.count span{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;opacity:.7}
+.status-pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.72rem;padding:.3em .7em;border-radius:999px;background:#F7D9A8;color:#6b3f00}
+.status-pill.open{background:#CDEFC4;color:#1c5212}
+.status-pill.done{background:#E2E6E3;color:#3c4a43}
+.status-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.next-card .tba{margin:14px 0;padding:12px;border:1px dashed rgba(255,255,255,.3);border-radius:10px;font-size:.9rem}
+.next-card .row{display:flex;gap:8px;flex-wrap:wrap}
+.next-card .btn{padding:.7em 1.1em;font-size:.92rem}
+
+/* rangefinder HUD — the signature */
+.hud{position:absolute;z-index:2;top:92px;right:max(20px,calc((100vw - 1200px)/2));font-family:var(--mono);color:#fff;text-align:right;pointer-events:none}
+.hud .reticle{display:inline-grid;place-items:center;width:150px;height:150px;border:1.5px solid rgba(255,255,255,.55);border-radius:50%;position:relative;background:rgba(15,42,31,.18);backdrop-filter:blur(2px)}
+.hud .reticle::before,.hud .reticle::after{content:"";position:absolute;background:rgba(255,255,255,.55)}
+.hud .reticle::before{width:1px;height:100%;left:50%}
+.hud .reticle::after{height:1px;width:100%;top:50%}
+.hud .dist{position:relative;z-index:1;background:rgba(15,42,31,.75);padding:4px 8px;border-radius:6px;font-size:1.35rem;font-weight:600}
+.hud .dist small{font-size:.65rem;opacity:.7;margin-left:2px}
+.hud .lbl{margin-top:10px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.scroll-cue{position:absolute;z-index:2;left:50%;bottom:14px;transform:translateX(-50%);font-family:var(--mono);font-size:.65rem;letter-spacing:.2em;color:#fff;opacity:.7}
+
+/* ---------- STRIP ---------- */
+.strip{background:var(--ink);color:#fff;padding:22px 0}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center}
+.strip .fact{display:flex;align-items:baseline;gap:10px}
+.strip b{font-family:var(--display);font-size:2rem;color:var(--gold)}
+.strip span{font-size:.9rem;opacity:.8}
+
+section.block{padding:110px 0}
+
+/* ---------- EVENTS (scorecard) ---------- */
+.events-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.org-toggle{display:flex;align-items:center;gap:10px;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 10px}
+.switch{width:42px;height:24px;border-radius:999px;background:#cfd8d3;position:relative;border:0;transition:background .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch[aria-checked=true]{background:var(--fairway)}
+.switch[aria-checked=true]::after{transform:translateX(18px)}
+.scorecard{margin-top:40px;background:#fff;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.sc-row{display:grid;grid-template-columns:2.2fr 1.6fr 1.4fr 1.1fr .8fr 1.25fr;align-items:center;border-top:1px solid var(--line)}
+.sc-row > div{padding:18px 16px;border-left:1px solid var(--line)}
+.sc-row > div:first-child{border-left:0}
+.sc-head{background:var(--ink);color:#fff;border-top:0;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+.sc-head > div{border-color:rgba(255,255,255,.15);padding:12px 16px}
+.ev-name{font-family:var(--display);font-weight:600;font-size:1.15rem;line-height:1.2}
+.ev-name small{display:block;font-family:var(--body);font-weight:400;font-size:.82rem;color:var(--muted);margin-top:4px}
+.mono{font-family:var(--mono);font-size:.88rem}
+.sc-act{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.sc-act .btn{padding:.55em 1em;font-size:.85rem}
+.org-edit{display:none;margin-top:8px;gap:6px;flex-direction:column}
+.org-on .org-edit{display:flex}
+.org-edit input,.org-edit select{font:inherit;font-size:.82rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.org-note{display:none;margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--gold-soft);font-size:.92rem}
+.org-on .org-note{display:block}
+
+/* ---------- TOUR MAP ---------- */
+.tour{background:var(--ink);color:#fff}
+.tour .eyebrow{color:var(--gold)}
+.tour .lede{color:rgba(255,255,255,.72)}
+.tour-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;margin-top:40px}
+.map{position:relative;aspect-ratio:1/1;background:radial-gradient(circle at 60% 40%,rgba(47,107,58,.55),rgba(15,42,31,0) 70%)}
+.map svg{width:100%;height:100%}
+.map .land{fill:rgba(255,255,255,.06);stroke:rgba(242,227,184,.55);stroke-width:1.2;stroke-linejoin:round}
+.map .grat{stroke:rgba(255,255,255,.07);stroke-width:1}
+.map .lake{fill:rgba(28,154,214,.22)}
+.map .route{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:6 6;animation:dash 30s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-600}}
+.stop{cursor:pointer}
+.stop circle.dot{fill:var(--gold);stroke:var(--ink);stroke-width:2;transition:r .2s}
+.stop circle.pulse{fill:none;stroke:var(--gold);opacity:.6;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
+.stop text{fill:#fff;font-family:var(--mono);font-size:11px}
+.stop.active circle.dot{fill:#fff}
+.stop:focus{outline:none}
+.stop:focus-visible circle.dot{stroke:var(--sky);stroke-width:4}
+.stop-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:28px}
+.stop-card .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.stop-card h3{font-family:var(--display);font-size:2rem;line-height:1.05;margin:.3em 0}
+.stop-card dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:18px 0;font-size:.95rem}
+.stop-card dt{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;opacity:.6;padding-top:3px}
+.stop-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stop-list button{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:.4em .9em;font-size:.85rem}
+.stop-list button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+
+/* ---------- TRY GOLF ---------- */
+.try-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.myth{border-left:4px solid var(--gold);padding:6px 0 6px 22px;margin:28px 0}
+.myth q{font-family:var(--display);font-size:1.7rem;line-height:1.15;font-weight:600;quotes:none;display:block}
+.myth p{color:var(--muted);margin-top:8px}
+.steps-list{list-style:none;display:grid;gap:14px;margin-top:20px;counter-reset:s}
+.steps-list li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;counter-increment:s}
+.steps-list li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-family:var(--mono);font-weight:600}
+.steps-list b{display:block}
+.steps-list span{color:var(--muted);font-size:.95rem}
+.book{background:#fff;border:1.5px solid var(--ink);border-radius:20px;padding:28px}
+.book h3{font-family:var(--display);font-size:1.6rem;margin-bottom:4px}
+.book label.l{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:.6em .9em;text-align:left;line-height:1.2}
+.chips button small{display:block;font-size:.72rem;color:var(--muted)}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.chips button[aria-pressed=true] small{color:var(--gold-soft)}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.stepper button{width:44px;height:44px;border:0;background:var(--paper);font-size:1.2rem}
+.stepper output{min-width:54px;text-align:center;font-family:var(--mono);font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:20px;border-top:1px dashed var(--line)}
+.total b{font-family:var(--mono);font-size:1.3rem}
+
+/* ---------- SHOP ---------- */
+.shop{background:#EAF0EA}
+.shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.item{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.item .pic{aspect-ratio:1/1;display:grid;place-items:center;background:linear-gradient(160deg,#F2E3B8,#dfe9dc)}
+.item .pic svg{width:56%;height:56%}
+.item .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item h4{font-family:var(--display);font-size:1.1rem}
+.item p{font-size:.86rem;color:var(--muted);flex:1}
+.item .foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.item .price{font-family:var(--mono);font-weight:600}
+.item .btn{padding:.5em .9em;font-size:.82rem}
+
+/* ---------- PARTNERS ---------- */
+.marks{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:center;margin:36px 0 56px;padding:26px 0;border-block:1px solid var(--line)}
+.marks span{font-family:var(--display);font-weight:600;font-size:1.25rem;color:#4b5d54}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tier{border-radius:20px;padding:28px;border:1.5px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.tier.feature{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tier .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fairway)}
+.tier.feature .k{color:var(--gold)}
+.tier h3{font-family:var(--display);font-size:1.7rem;margin:.3em 0 .6em}
+.tier ul{list-style:none;display:grid;gap:10px;flex:1;margin-bottom:22px}
+.tier li{padding-left:22px;position:relative;font-size:.95rem}
+.tier li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;border:2px solid var(--gold)}
+
+/* ---------- GALLERY ---------- */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:10px;margin-top:36px}
+.g{border-radius:14px;position:relative;overflow:hidden;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:14px;color:#fff;font-size:.85rem;font-weight:500}
+.g::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(15,42,31,.75))}
+.g span{position:relative}
+.g.tall{grid-row:span 2}
+.g.wide{grid-column:span 2}
+
+/* ---------- PHOTOS ---------- */
+.photo{position:relative;border-radius:20px;overflow:hidden;background:#cfd8d3}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo figcaption{position:absolute;left:12px;bottom:12px;right:12px;font-size:.8rem;color:#fff;background:rgba(15,42,31,.7);backdrop-filter:blur(6px);padding:6px 10px;border-radius:8px;width:fit-content}
+.band{display:grid;grid-template-columns:1.1fr 1fr;min-height:560px;background:var(--ink);color:#fff}
+.band .photo{border-radius:0}
+.band .txt{padding:80px max(20px,calc((100vw - 1200px)/2)) 80px 64px;display:flex;flex-direction:column;justify-content:center}
+.band .eyebrow{color:var(--gold)}
+.band .lede{color:rgba(255,255,255,.75)}
+.try-photo{aspect-ratio:16/10;margin-top:28px}
+.try-photo img{object-position:50% 0%}
+.shop-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.shop-head .photo{aspect-ratio:16/10}
+.shop-head .photo img{object-position:50% 55%}
+.stop-photo{aspect-ratio:16/9;margin:-28px -28px 22px;border-radius:18px 18px 0 0}
+.stop-photo img{object-position:50% 22%}
+.partner-proof{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:center;margin-bottom:56px}
+.partner-proof .photo{aspect-ratio:4/5}
+.partner-proof .photo img{object-position:50% 40%}
+.partner-proof blockquote{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.partner-proof .stat{display:flex;gap:28px;margin-top:24px;flex-wrap:wrap}
+.partner-proof .stat b{display:block;font-family:var(--display);font-size:2.4rem;color:var(--fairway);line-height:1}
+.partner-proof .stat span{font-size:.85rem;color:var(--muted)}
+.g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.g:hover img{transform:scale(1.04)}
+.g::before{z-index:1}
+.g span{z-index:2}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--ink);color:rgba(255,255,255,.8);padding:70px 0 40px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+footer h4{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.big-sign{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:.95;color:#fff;letter-spacing:-.03em}
+.legal{margin-top:50px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:.8rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- WHATSAPP + TOAST ---------- */
+.wa{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);border:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;transition:transform .35s;font-size:.92rem;max-width:calc(100% - 40px)}
+.toast.show{transform:translate(-50%,0)}
+
+/* ---------- REGISTRATION DIALOG ---------- */
+dialog{margin:auto;border:0;border-radius:22px;padding:0;width:min(520px,calc(100% - 24px));max-height:calc(100svh - 24px);color:var(--ink);background:var(--paper);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(15,42,31,.55);backdrop-filter:blur(4px)}
+.dlg-head{background:var(--ink);color:#fff;padding:22px 26px}
+.dlg-head .k{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.dlg-head h3{font-family:var(--display);font-size:1.5rem;margin-top:4px;line-height:1.1}
+.dlg-x{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.12);color:#fff;border:0;width:34px;height:34px;border-radius:50%;font-size:1.1rem}
+.progress{display:flex;gap:6px;margin-top:16px}
+.progress i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.2)}
+.progress i.on{background:var(--gold)}
+.dlg-body{padding:24px 26px 26px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:600;font-size:.88rem}
+.field input,.field select{font:inherit;padding:.75em .9em;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.field input:focus,.field select:focus{border-color:var(--ink);outline:none}
+.field .err{color:#b3261e;font-size:.8rem;display:none}
+.field.bad input{border-color:#b3261e}
+.field.bad .err{display:block}
+.pay-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 16px}
+.pay-opts button{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;text-align:left;font-weight:600}
+.pay-opts button small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.pay-opts button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.summary{display:flex;justify-content:space-between;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);margin-bottom:16px}
+.summary b{font-family:var(--mono)}
+.dlg-foot{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.waiting{text-align:center;padding:20px 0}
+.spinner{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--fairway);margin:0 auto 16px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ticket{background:#fff;border-radius:16px;border:1.5px solid var(--ink);display:grid;grid-template-columns:1fr 120px;overflow:hidden}
+.ticket .t-l{padding:18px;border-right:2px dashed var(--line)}
+.ticket .t-l .k{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ticket .t-l b{display:block;margin-bottom:8px}
+.ticket .t-r{display:grid;place-items:center;padding:10px}
+.note{font-size:.8rem;color:var(--muted);margin-top:14px}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:960px){
+  .nav ul{display:none}
+  .nav ul.open{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:20px;gap:16px;box-shadow:0 10px 20px rgba(0,0,0,.1)}
+  .nav ul.open a{color:var(--ink)}
+  .menu-btn{display:block;margin-left:auto}
+  .hero{height:auto;min-height:100svh}
+  .hero-ui{position:relative;min-height:100svh;grid-template-columns:1fr;align-content:end;padding-top:150px;padding-bottom:44px;gap:24px}
+  .hero h1{font-size:clamp(2.8rem,11vw,5rem)}
+  .next-card{justify-self:stretch;width:100%}
+  .hud{top:84px;transform:scale(.7);transform-origin:top right}
+  .sc-head{display:none}
+  .sc-row{grid-template-columns:1fr 1fr;border-top:1.5px solid var(--ink)}
+  .sc-row:nth-child(2){border-top:0}
+  .sc-row > div{border-left:0;padding:10px 16px}
+  .sc-row > div:first-child{grid-column:1/-1;padding-top:18px}
+  .sc-row > div[data-l]::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .sc-act{grid-column:1/-1;padding-bottom:18px!important}
+  .tour-grid,.try-grid,.shop-head,.partner-proof{grid-template-columns:1fr}
+  .band{grid-template-columns:1fr;min-height:0}
+  .band .photo{aspect-ratio:4/3}
+  .band .txt{padding:56px 20px}
+  .partner-proof .photo{aspect-ratio:4/3}
+  .shop-grid{grid-template-columns:repeat(2,1fr)}
+  .tiers{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  section.block{padding:80px 0}
+}
+@media (max-width:520px){
+  .brand small{display:none}
+  .hero-actions .btn{flex:1;justify-content:center}
+  .hero p.sub{font-size:1rem;margin:14px 0 18px}
+  .hud{display:none}
+  .shop-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .item .foot{flex-direction:column;align-items:flex-start;gap:8px}
+  .pay-opts{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .ticket{grid-template-columns:1fr}
+  .ticket .t-l{border-right:0;border-bottom:2px dashed var(--line)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="concept-bar" role="note"><span class="long">Design concept for Golf Tanzania · Not the official website · Registration and payments are simulated</span><span class="short">Concept site · Not official · Payments simulated</span></div>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Golf Tanzania home">
+      <span class="crest" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 40 40"><path d="M6 18c5-5 23-5 28 0-4-1-9-1-12 0h-4c-3-1-8-1-12 0z" fill="#C99A2E"/><rect x="19" y="18" width="2" height="14" fill="#6b5114"/><circle cx="27" cy="29" r="4" fill="#fff" stroke="#C99A2E" stroke-width="1.5"/><path d="M4 34h32" stroke="#2F6B3A" stroke-width="2"/></svg>
+      </span>
+      <span>GOLF TANZANIA<small>EVERYTHING GOLF</small></span>
+    </a>
+    <ul id="menu">
+      <li><a href="#events" data-i18n="nav.events">Events</a></li>
+      <li><a href="#tour">Golf Tour</a></li>
+      <li><a href="#try" data-i18n="nav.try">Try golf</a></li>
+      <li><a href="#shop" data-i18n="nav.shop">Shop</a></li>
+      <li><a href="#partners" data-i18n="nav.partners">Partners</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Language">
+      <button aria-pressed="true" data-lang="en">EN</button>
+      <button aria-pressed="false" data-lang="sw">SW</button>
+    </div>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <canvas id="scene" aria-label="3D view of a golf hole with Mount Kilimanjaro behind the green"></canvas>
+
+  <div class="hud" aria-hidden="true">
+    <div class="reticle"><div class="dist"><span id="yards">255</span><small>m</small></div></div>
+    <div class="lbl">Hole 18 · Par 4 · to pin</div>
+  </div>
+
+  <div class="hero-ui">
+    <div>
+      <div class="eyebrow" data-i18n="hero.eyebrow">Everything golf in Tanzania</div>
+      <h1><span data-i18n="hero.h1">Golf is for everyone.</span><span class="sw" data-i18n="hero.h1b">Golf ni kwa kila mtu.</span></h1>
+      <p class="sub" data-i18n="hero.sub">Tournaments, beginner sessions and equipment, run by a community growing the game from Lugalo to the slopes of Kilimanjaro.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#events" data-i18n="hero.cta">See events</a>
+        <button class="btn btn-ghost" id="shotBtn"><span aria-hidden="true">⛳</span> <span data-i18n="hero.shot">Take the shot</span></button>
+      </div>
+    </div>
+    <aside class="next-card" id="nextCard" aria-live="polite"></aside>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">SCROLL</div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="fact"><b>4,800+</b><span>golfers follow on Instagram</span></div>
+    <div class="fact"><b>150+</b><span>golfers at the Equity Waitara Trophy</span></div>
+    <div class="fact"><b>3</b><span>courses on the Kili Golf Tour</span></div>
+        <div class="fact"><b>TZS</b><span>pay by mobile money or card</span></div>
+  </div>
+</div>
+
+<!-- ================= EVENTS ================= -->
+<section class="block" id="events">
+  <div class="wrap">
+    <div class="events-head">
+      <div>
+        <div class="eyebrow">Scorecard</div>
+        <h2 class="title" data-i18n="events.title">This season's events</h2>
+        <p class="lede">Register and pay in under a minute. When a date changes, everyone registered gets a WhatsApp message automatically.</p>
+      </div>
+      <div class="org-toggle">
+        <button class="switch" id="orgSwitch" role="switch" aria-checked="false" aria-labelledby="orgLbl"></button>
+        <span id="orgLbl">Organiser view</span> <span class="demo-tag">Demo</span>
+      </div>
+    </div>
+    <div id="scorecardWrap">
+      <div class="org-note">Organiser view: change a status or set a new date below. The hero card, countdown and registration update instantly. No poster redesign needed.</div>
+      <div class="scorecard" id="scorecard" role="table" aria-label="Events"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMUNITY BAND ================= -->
+<section class="band" aria-labelledby="bandTitle">
+  <figure class="photo"><img src="images/community-group.jpg" alt="A large group of Golf Tanzania golfers, men and women, posing together on the course" loading="lazy"></figure>
+  <div class="txt reveal">
+    <div class="eyebrow">A community-led golf development</div>
+    <h2 class="title" id="bandTitle">All cohorts.<br>All golfers.<br>One game.</h2>
+    <p class="lede">First-timers, club regulars, ladies, juniors and seniors play the same tournaments and stand in the same team photo afterwards.</p>
+    <div style="margin-top:24px"><a class="btn btn-gold" href="#try">Start playing</a></div>
+  </div>
+</section>
+
+<!-- ================= TOUR ================= -->
+<section class="block tour" id="tour">
+  <div class="wrap">
+    <div class="eyebrow">Kili Golf Tour · Golf &amp; Vibes · Northern Tanzania Edition</div>
+    <h2 class="title">Four days. Three courses.<br>One unforgettable experience.</h2>
+    <p class="lede">4–7 September 2026. Pick a stop to see the course and what happens there.</p>
+    <div class="tour-grid">
+      <div class="map" id="map"></div>
+      <div>
+        <div class="stop-card" id="stopCard" aria-live="polite"></div>
+        <div class="stop-list" id="stopList" role="group" aria-label="Tour stops"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRY GOLF ================= -->
+<section class="block" id="try">
+  <div class="wrap try-grid">
+    <div class="reveal">
+      <div class="eyebrow">Golf introduction</div>
+      <h2 class="title" data-i18n="try.title">Your first swing</h2>
+      <div class="myth">
+        <q>“Golf si mchezo wa matajiri tu.”</q>
+        <p>Golf isn't only a rich person's game. Bring yourself; we bring the clubs, the coach and the course.</p>
+      </div>
+      <ol class="steps-list">
+        <li><div><b>Pick a Saturday</b><span>Morning sessions at Lugalo Golf Club, Dar es Salaam.</span></div></li>
+        <li><div><b>Learn the basics</b><span>Grip, stance, swing, and how a round actually works.</span></div></li>
+        <li><div><b>Play your first holes</b><span>Finish on the course, not the driving range.</span></div></li>
+      </ol>
+      <figure class="photo try-photo"><img src="images/group-lesson.jpg" alt="A coach demonstrating a swing to a group of new golfers" loading="lazy"><figcaption>Golf introduction at Lugalo</figcaption></figure>
+    </div>
+    <form class="book reveal" id="bookForm" novalidate>
+      <h3>Book an intro session <span class="demo-tag">Demo prices</span></h3>
+      <p class="lede" style="font-size:.95rem">Clubs and balls included. Want one-on-one coaching for your grip, stance and swing? Choose 1 person.</p>
+      <label class="l" id="dateLbl">Choose a date</label>
+      <div class="chips" id="dateChips" role="group" aria-labelledby="dateLbl"></div>
+      <label class="l" id="sizeLbl">People</label>
+      <div class="stepper" role="group" aria-labelledby="sizeLbl">
+        <button type="button" id="minus" aria-label="Fewer people">−</button>
+        <output id="size" aria-live="polite">1</output>
+        <button type="button" id="plus" aria-label="More people">+</button>
+      </div>
+      <div class="total"><span>Total</span><b id="bookTotal">TZS 30,000</b></div>
+      <button class="btn btn-ink" style="width:100%;justify-content:center;margin-top:18px" type="submit">Book and pay</button>
+    </form>
+  </div>
+</section>
+
+<!-- ================= SHOP ================= -->
+<section class="block shop" id="shop">
+  <div class="wrap">
+    <div class="shop-head">
+      <div>
+        <div class="eyebrow">Golf equipment</div>
+        <h2 class="title" data-i18n="shop.title">Gear up</h2>
+        <p class="lede">Starter kits for new golfers and the essentials for regulars. Get fitted, order online and collect at your next event.</p>
+      </div>
+      <figure class="photo"><img src="images/equipment-fitting.jpg" alt="A golfer being shown clubs from a golf bag on the practice ground" loading="lazy"><figcaption>Club fitting with Golf Tanzania</figcaption></figure>
+    </div>
+    <div class="shop-grid" id="shopGrid"></div>
+  </div>
+</section>
+
+<!-- ================= PARTNERS ================= -->
+<section class="block" id="partners">
+  <div class="wrap">
+    <div class="eyebrow">Partners</div>
+    <h2 class="title" data-i18n="partners.title">Grow the game with us</h2>
+    <p class="lede">Brands that back Golf Tanzania reach a fast-growing, engaged community, on the course and online.</p>
+    <div class="marks" aria-label="Current and past partners">
+      <span>STIHL</span><span>Equity Bank</span><span>NCBA</span><span>Coca-Cola · Bonite Bottlers</span><span>MidataTech</span><span>Kili Seasons Hotel</span><span>Carlito's Gin</span><span>TPDF Lugalo Golf Club</span><span>Kilimanjaro Golf &amp; Wildlife Estate</span><span>TPC Moshi</span>
+    </div>
+    <div class="partner-proof">
+      <figure class="photo"><img src="images/golfers-walking.jpg" alt="Four golfers walking past Equity Waitara Trophy branding at Lugalo" loading="lazy"><figcaption>Equity Waitara Trophy 2026 · Lugalo</figcaption></figure>
+      <div class="reveal">
+        <blockquote>“The Equity Waitara Trophy brought together more than 150 golfers at Lugalo Golf Club.”</blockquote>
+        <div class="stat">
+          <div><b>150+</b><span>golfers at one event</span></div>
+          <div><b>4,800+</b><span>Instagram followers</span></div>
+          <div><b>7+</b><span>brand partners in 2026</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tiers">
+      <div class="tier reveal">
+        <div class="k">Event partner</div>
+        <h3>Own a day</h3>
+        <ul><li>Naming on one tournament</li><li>Branding at tee boxes and prize-giving</li><li>Two Instagram features</li></ul>
+        <a class="btn btn-line" href="#partnerForm">Enquire</a>
+      </div>
+      <div class="tier feature reveal">
+        <div class="k">Title partner</div>
+        <h3>Own the season</h3>
+        <ul><li>Name on the Golf Tour and its website page</li><li>Logo on every registration ticket</li><li>Monthly content series</li><li>Hospitality for 8 guests per event</li></ul>
+        <a class="btn btn-gold" href="#partnerForm">Become title partner</a>
+      </div>
+      <div class="tier reveal">
+        <div class="k">Category partner</div>
+        <h3>Own a moment</h3>
+        <ul><li>Hydration, prize or equipment rights</li><li>Product sampling at events</li><li>Logo on results pages</li></ul>
+        <a class="btn btn-line" href="#partnerForm">Enquire</a>
+      </div>
+    </div>
+    <form class="book" id="partnerForm" style="margin-top:28px" novalidate>
+      <h3>Become a partner</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px;margin-top:16px">
+        <div class="field"><label for="pCo">Company</label><input id="pCo" required><span class="err">Enter your company name.</span></div>
+        <div class="field"><label for="pName">Your name</label><input id="pName" required><span class="err">Enter your name.</span></div>
+        <div class="field"><label for="pTel">Phone or email</label><input id="pTel" required><span class="err">Enter a phone number or email so we can reply.</span></div>
+        <div class="field"><label for="pTier">Interested in</label><select id="pTier"><option>Title partner</option><option>Event partner</option><option>Category partner</option></select></div>
+      </div>
+      <button class="btn btn-ink" type="submit">Send enquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="block" id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">@golf_tanzania</div>
+    <h2 class="title">From the fairway</h2>
+    <p class="lede">Your latest Instagram posts appear here automatically.</p>
+    <div class="gallery">
+      <div class="g tall"><img src="images/player-on-green.jpg" alt="A golfer standing by the flag on the green" loading="lazy"><span>On the green</span></div>
+      <div class="g wide"><img src="images/ncba-ladies-winner.jpg" alt="The overall ladies winner holding a prize cheque and the Tanzania flag" loading="lazy" style="object-position:50% 30%"><span>Overall ladies winner · NCBA prize-giving</span></div>
+      <div class="g tall"><img src="images/thatched-clubhouse.jpg" alt="Two golfers smiling outside a thatched clubhouse" loading="lazy"><span>After the round</span></div>
+      <div class="g"><img src="images/clubhouse-chat.jpg" alt="Golfers chatting in the clubhouse before tee-off" loading="lazy"><span>Clubhouse, before tee-off</span></div>
+      <div class="g"><img src="images/kili-flag.jpg" alt="A golfer beside the flag on the Kili Golf Tour" loading="lazy" style="object-position:50% 35%"><span>Kili Golf Tour</span></div>
+</div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="big-sign">Golf ni kwa<br>kila mtu.</div>
+        <p style="margin-top:14px;max-width:36ch">A community-led golf development in Tanzania. Golf introduction, education, equipment and events.</p>
+      </div>
+      <div><h4>Play</h4><ul><li><a href="#events">Events</a></li><li><a href="#tour">Golf Tour</a></li><li><a href="#try">Try golf</a></li></ul></div>
+      <div><h4>Shop &amp; partners</h4><ul><li><a href="#shop">Equipment</a></li><li><a href="#partners">Partner with us</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/golf_tanzania/" target="_blank" rel="noopener">Instagram</a></li><li><a href="#" data-wa>WhatsApp</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Golf Tanzania</span><span>Design concept, not a live site. Prices and some details are placeholders.</span></div>
+  </div>
+</footer>
+
+<button class="wa" data-wa aria-label="Chat on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg>
+</button>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- ================= REGISTRATION DIALOG ================= -->
+<dialog id="reg" aria-labelledby="regTitle">
+  <div style="position:relative">
+    <div class="dlg-head">
+      <div class="k" id="regKicker">Register</div>
+      <h3 id="regTitle">Golf Tanzania Tournament</h3>
+      <div class="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <button class="dlg-x" id="regClose" aria-label="Close">✕</button>
+    <div class="dlg-body" id="regBody"></div>
+  </div>
+</dialog>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+</script>
+
+<!-- ================= APP (UI) ================= -->
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fmt = n => 'TZS ' + n.toLocaleString('en-US');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),3200); }
+$$('[data-wa]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();toast('Opens a WhatsApp chat with Golf Tanzania (number added at launch).');}));
+
+/* ---------- nav ---------- */
+const nav=$('#nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>innerHeight*0.6);
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+$('.menu-btn').addEventListener('click',e=>{const m=$('#menu');const o=m.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o);});
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>{$('#menu').classList.remove('open');$('.menu-btn').setAttribute('aria-expanded','false');}));
+
+/* ---------- i18n (headline strings) ---------- */
+const dict={
+  sw:{'nav.events':'Matukio','nav.try':'Jaribu golf','nav.shop':'Duka','nav.partners':'Wadhamini',
+      'hero.eyebrow':'Kila kitu kuhusu golf Tanzania','hero.h1':'Golf ni kwa kila mtu.','hero.h1b':'Golf is for everyone.',
+      'hero.sub':'Mashindano, mafunzo kwa wanaoanza na vifaa, kutoka kwa jamii inayokuza mchezo huu kutoka Lugalo hadi miteremko ya Kilimanjaro.',
+      'hero.cta':'Angalia matukio','hero.shot':'Piga mpira','events.title':'Matukio ya msimu huu','try.title':'Pigo lako la kwanza',
+      'shop.title':'Jiandae','partners.title':'Kuza mchezo pamoja nasi'}
+};
+const en={}; $$('[data-i18n]').forEach(el=>en[el.dataset.i18n]=el.textContent);
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{
+  const l=b.dataset.lang; document.documentElement.lang=l;
+  $$('.lang button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; el.textContent=(l==='sw'?dict.sw[k]:en[k])||en[k];});
+}));
+
+/* ---------- events state ---------- */
+const events=[
+  {id:'gtt',name:'Golf Tanzania Tournament',note:'All cohorts · All golfers · One game',venue:'TPDF Lugalo Golf Club',city:'Dar es Salaam',
+   format:'18 holes · Stroke play · Morning shotgun start',date:null,was:'5 Dec 2026',tba:'Early 2027',fee:20000,status:'postponed',partner:'STIHL'},
+  {id:'tour',name:'Kili Golf Tour',note:'Golf & Vibes · Northern Tanzania Edition',venue:'TPC Moshi · Kilimanjaro Golf & Wildlife Estate',city:'Moshi & Arusha',
+   format:'Four days · Three courses',date:'2026-09-04',dateLabel:'4–7 Sep 2026',fee:null,status:'done',partner:'MidataTech · Kili Seasons Hotel · Coca-Cola'},
+  {id:'waitara',name:'Equity Waitara Trophy 2026',note:'With Equity Bank · 150+ golfers',venue:'TPDF Lugalo Golf Club',city:'Dar es Salaam',
+   format:'18 holes',date:'2026-09-19',dateLabel:'19 Sep 2026',fee:null,status:'done',partner:'Equity Bank'}
+];
+const statusLabel={open:'Open',postponed:'Postponed',done:'Completed'};
+const niceDate=iso=>new Date(iso+'T07:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+
+function renderScorecard(){
+  const sc=$('#scorecard');
+  let h=`<div class="sc-row sc-head" role="row"><div role="columnheader">Event</div><div role="columnheader">Venue</div><div role="columnheader">Format</div><div role="columnheader">Date</div><div role="columnheader">Entry</div><div role="columnheader">Status</div></div>`;
+  for(const e of events){
+    const date = e.status==='postponed'
+      ? `<s style="opacity:.55">${e.was}</s><br>${e.tba}`
+      : (e.dateLabel && e.status==='done' ? e.dateLabel : (e.date?niceDate(e.date):'TBA'));
+    let act='';
+    if(e.status==='open') act=`<button class="btn btn-ink" data-reg="${e.id}">Register &amp; pay</button>`;
+    else if(e.status==='postponed') act=`<button class="btn btn-line" data-notify="${e.id}">Notify me</button>`;
+    else act=`<button class="btn btn-line" data-results="${e.id}">Results &amp; photos</button>`;
+    h+=`<div class="sc-row" role="row">
+      <div role="cell"><div class="ev-name">${e.name}<small>${e.note}</small></div></div>
+      <div role="cell" data-l="Venue">${e.venue}<br><span style="color:var(--muted);font-size:.85rem">${e.city}</span></div>
+      <div role="cell" data-l="Format" class="mono">${e.format}</div>
+      <div role="cell" data-l="Date" class="mono">${date}</div>
+      <div role="cell" data-l="Entry" class="mono">${e.fee?fmt(e.fee):'—'}</div>
+      <div role="cell" data-l="Status" class="sc-act"><span class="status-pill ${e.status==='open'?'open':e.status==='done'?'done':''}">${statusLabel[e.status]}</span>${act}
+        <div class="org-edit">
+          <select data-edit-status="${e.id}" aria-label="Status for ${e.name}">
+            ${['open','postponed','done'].map(s=>`<option value="${s}" ${s===e.status?'selected':''}>${statusLabel[s]}</option>`).join('')}
+          </select>
+          <input type="date" data-edit-date="${e.id}" value="${e.status!=='done'&&e.date?e.date:''}" aria-label="New date for ${e.name}">
+        </div>
+      </div></div>`;
+  }
+  sc.innerHTML=h;
+}
+$('#scorecard').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.reg) openReg(b.dataset.reg);
+  if(b.dataset.notify) toast('Done. We\'ll WhatsApp you as soon as the new date is set.');
+  if(b.dataset.results) toast('Opens the leaderboard and photo gallery for this event.');
+});
+$('#scorecard').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.editStatus){ const ev=events.find(x=>x.id===t.dataset.editStatus); ev.status=t.value; if(t.value==='done') ev.dateLabel=ev.date?niceDate(ev.date):ev.dateLabel; refresh(); toast(`${ev.name} is now “${statusLabel[ev.status]}”. Registered players would be notified.`); }
+  if(t.dataset.editDate){ const ev=events.find(x=>x.id===t.dataset.editDate); ev.date=t.value||null; if(ev.date && ev.status==='postponed') ev.status='open'; refresh(); if(ev.date) toast(`New date set: ${niceDate(ev.date)}. Registration is open and the countdown has started.`); }
+});
+$('#orgSwitch').addEventListener('click',e=>{
+  const on=e.currentTarget.getAttribute('aria-checked')!=='true';
+  e.currentTarget.setAttribute('aria-checked',on);
+  $('#scorecardWrap').classList.toggle('org-on',on);
+});
+
+/* ---------- hero "next event" card ---------- */
+let countTimer;
+function renderNext(){
+  const e=events[0], card=$('#nextCard');
+  clearInterval(countTimer);
+  const head=`<div class="k">Next event</div><h3>${e.name}</h3><div class="meta">${e.venue} · ${e.format.split(' · ').slice(0,2).join(' · ')}</div>`;
+  if(e.status==='open' && e.date){
+    card.innerHTML=`${head}<div class="count" aria-label="Countdown"><div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">0</b><span>hrs</span></div><div><b id="cd-m">0</b><span>min</span></div><div><b id="cd-s">0</b><span>sec</span></div></div>
+      <div class="row"><button class="btn btn-gold" data-reg-hero>Register · ${fmt(e.fee)}</button><span class="status-pill open">${niceDate(e.date)}</span></div>`;
+    const tick=()=>{let d=Math.max(0,new Date(e.date+'T07:00:00')-Date.now())/1000;
+      const v=[Math.floor(d/86400),Math.floor(d%86400/3600),Math.floor(d%3600/60),Math.floor(d%60)];
+      ['d','h','m','s'].forEach((k,i)=>{const el=$('#cd-'+k); if(el) el.textContent=String(v[i]).padStart(2,'0');});};
+    tick(); countTimer=setInterval(tick,1000);
+  }else{
+    card.innerHTML=`${head}<div class="tba"><span class="status-pill">Postponed</span> <s style="opacity:.6;margin-left:6px">${e.was}</s><br><b style="font-size:1.1rem">New date: ${e.tba}</b></div>
+      <div class="row"><button class="btn btn-gold" data-notify-hero>Get the new date first</button><a class="btn btn-ghost" href="#events">All events</a></div>`;
+  }
+}
+$('#nextCard').addEventListener('click',e=>{
+  if(e.target.closest('[data-reg-hero]')) openReg('gtt');
+  if(e.target.closest('[data-notify-hero]')) toast('Done. We\'ll WhatsApp you the moment the new date is confirmed.');
+});
+function refresh(){ renderScorecard(); renderNext(); }
+refresh();
+
+/* ---------- registration dialog ---------- */
+const dlg=$('#reg'); let reg={};
+function setProgress(n){ $$('.progress i',dlg).forEach((i,k)=>i.classList.toggle('on',k<n)); }
+function openReg(id, custom){
+  const e=custom || events.find(x=>x.id===id);
+  reg={ev:e,method:'mpesa'};
+  $('#regKicker').textContent=custom?'Book':'Register';
+  $('#regTitle').textContent=e.name;
+  step1(); dlg.showModal();
+}
+$('#regClose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
+function step1(){
+  setProgress(1);
+  const cats = reg.ev.custom ? '' : `<div class="field"><label for="rCat">Category</label><select id="rCat"><option>Men</option><option>Ladies</option><option>Seniors</option><option>Juniors</option><option>Beginner</option></select></div>
+    <div class="field"><label for="rHcp">Handicap <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="rHcp" inputmode="numeric" placeholder="e.g. 18"></div>`;
+  $('#regBody').innerHTML=`
+    <div class="field"><label for="rName">Full name</label><input id="rName" autocomplete="name" value="${reg.name||''}"><span class="err">Enter your full name.</span></div>
+    <div class="field"><label for="rTel">Mobile number</label><input id="rTel" type="tel" autocomplete="tel" placeholder="07XX XXX XXX" value="${reg.tel||''}"><span class="err">Enter a Tanzanian mobile number, like 0712 345 678.</span></div>
+    ${cats}
+    <div class="dlg-foot"><span></span><button class="btn btn-ink" id="next1">Continue to payment</button></div>`;
+  $('#rName').focus();
+  $('#next1').addEventListener('click',()=>{
+    const n=$('#rName'), t=$('#rTel'); let ok=true;
+    n.parentElement.classList.toggle('bad',n.value.trim().length<3); if(n.value.trim().length<3) ok=false;
+    const tel=t.value.replace(/\D/g,''); const good=/^(0|255)?[67]\d{8}$/.test(tel);
+    t.parentElement.classList.toggle('bad',!good); if(!good) ok=false;
+    if(!ok) return;
+    reg.name=n.value.trim(); reg.tel=t.value.trim(); reg.cat=$('#rCat')?.value; step2();
+  });
+}
+function step2(){
+  setProgress(2);
+  const amt=reg.ev.fee;
+  const m=[['mpesa','M-Pesa','Vodacom'],['airtel','Airtel Money','Airtel'],['mixx','Mixx by Yas','Yas / Tigo'],['card','Card','Visa · Mastercard']];
+  $('#regBody').innerHTML=`
+    <div class="summary"><span>${reg.ev.name}${reg.ev.qty?` × ${reg.ev.qty}`:''}${reg.cat?` · ${reg.cat}`:''}</span><b>${fmt(amt)}</b></div>
+    <div style="font-weight:600;font-size:.88rem" id="payLbl">Pay with</div>
+    <div class="pay-opts" role="group" aria-labelledby="payLbl">${m.map(([k,a,b])=>`<button type="button" data-m="${k}" aria-pressed="${reg.method===k}">${a}<small>${b}</small></button>`).join('')}</div>
+    <p class="note" id="payHint"></p>
+    <div class="dlg-foot"><button class="btn btn-line" id="back2">Back</button><button class="btn btn-gold" id="pay">Pay ${fmt(amt)}</button></div>`;
+  const hint=()=>$('#payHint').textContent = reg.method==='card' ? 'You\'ll enter card details on the secure payment page.' : `We'll send a payment prompt to ${reg.tel}. Enter your PIN on your phone to confirm.`;
+  hint();
+  $$('.pay-opts button').forEach(b=>b.addEventListener('click',()=>{reg.method=b.dataset.m;$$('.pay-opts button').forEach(x=>x.setAttribute('aria-pressed',x===b));hint();}));
+  $('#back2').addEventListener('click',step1);
+  $('#pay').addEventListener('click',step3);
+}
+function step3(){
+  setProgress(3);
+  $('#regBody').innerHTML=`<div class="waiting"><div class="spinner"></div><b>${reg.method==='card'?'Processing card…':'Check your phone'}</b><p class="note">${reg.method==='card'?'':'Enter your PIN to approve '+fmt(reg.ev.fee)+'.'} <span class="demo-tag">Demo · no money is taken</span></p></div>`;
+  setTimeout(done, reduced?300:2200);
+}
+function qr(seed){
+  let s=0; for(const c of seed) s=(s*31+c.charCodeAt(0))>>>0;
+  const rnd=()=>(s=(s*1103515245+12345)>>>0)/4294967296;
+  const N=21; let r='';
+  const finder=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#0F2A1F"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#0F2A1F"/>`;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){ const inF=(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12); if(!inF&&rnd()>.52) r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#0F2A1F"/>`; }
+  return `<svg viewBox="-1 -1 23 23" width="96" height="96" role="img" aria-label="Ticket QR code"><rect x="-1" y="-1" width="23" height="23" fill="#fff"/>${r}${finder(0,0)}${finder(14,0)}${finder(0,14)}</svg>`;
+}
+function done(){
+  const ref='GT-'+Math.random().toString(36).slice(2,7).toUpperCase();
+  const e=reg.ev;
+  const when=e.custom?e.when:(e.date?niceDate(e.date):e.tba);
+  $('#regBody').innerHTML=`
+    <p style="font-weight:600;margin-bottom:14px">Paid. You're in, ${reg.name.split(' ')[0]}.</p>
+    <div class="ticket">
+      <div class="t-l"><div class="k">Event</div><b>${e.name}</b><div class="k">When</div><b>${when}</b><div class="k">Where</div><b>${e.venue}</b><div class="k">Ref</div><b class="mono">${ref}</b></div>
+      <div class="t-r">${qr(ref)}</div>
+    </div>
+    <p class="note">We've sent this ticket to ${reg.tel} on WhatsApp. Show the QR code at check-in.</p>
+    <div class="dlg-foot"><span></span><button class="btn btn-ink" id="fin">Done</button></div>`;
+  $('#fin').addEventListener('click',()=>dlg.close());
+}
+
+/* ---------- tour map ---------- */
+const stops=[
+  {id:'lugalo',name:'TPDF Lugalo Golf Club',city:'Dar es Salaam',lat:-6.79,lon:39.21,role:'Home of the Golf Tanzania Tournament',holes:'18 holes',note:'Tournament base. Saturday competitions and intro sessions.',img:'images/lugalo-fairway.jpg',imgAlt:'A golfer walking down a palm-lined fairway'},
+  {id:'tpc',name:'TPC Moshi',city:'Moshi',lat:-3.58,lon:37.36,role:'Golf Tour · Northern Edition',holes:'Course on the Tour',note:'Opening stop of the Northern Tanzania Edition.'},
+  {id:'kgwe',name:'Kilimanjaro Golf & Wildlife Estate',city:'Arusha',lat:-3.38,lon:36.86,role:'Golf Tour · Northern Edition',holes:'18 holes',note:'Play with Kilimanjaro and Meru on the horizon.',img:'images/kili-flag.jpg',imgAlt:'A smiling golfer beside the flag on the Kili Golf Tour',imgCap:'Kili Golf Tour 2026'},
+  {id:'serengeti',name:'Serengeti National Park Golf Course',city:'Serengeti',lat:-2.33,lon:34.83,role:'New course · launched 18 Oct 2026',holes:'Where golfers meet nature',note:'The newest stop for a future Tour edition.'}
+];
+const border=[[-1,30.5],[-1,33.9],[-1.05,34.05],[-2.5,36.0],[-3.0,37.6],[-3.4,37.75],[-4.68,39.2],[-5.4,38.95],[-6.4,38.85],[-7.0,39.5],[-8.0,39.3],[-9.0,39.6],[-9.9,39.8],[-10.45,40.45],[-11.0,40.0],[-11.4,38.5],[-11.6,37.5],[-11.55,36.2],[-11.6,35.0],[-11.0,34.65],[-9.6,34.0],[-9.4,33.0],[-9.0,32.6],[-8.6,31.4],[-8.3,30.75],[-7.4,30.3],[-6.3,29.55],[-5.2,29.4],[-4.45,29.75],[-4.0,30.2],[-3.4,30.75],[-2.7,30.5],[-2.35,30.85],[-1.6,30.4]];
+const victoria=[[-1,31.8],[-1,33.9],[-1.6,34.0],[-2.3,33.6],[-2.6,32.9],[-2.4,32.0],[-1.8,31.7]];
+const P=(lat,lon)=>[(lon-29)*46+20, (-lat-0.6)*46+20];
+function renderMap(){
+  const pts=border.map(([a,b])=>P(a,b).join(',')).join(' ');
+  const lk=victoria.map(([a,b])=>P(a,b).join(',')).join(' ');
+  let grat=''; for(let lon=30;lon<=41;lon+=2){const [x]=P(0,lon);grat+=`<line class="grat" x1="${x}" y1="0" x2="${x}" y2="560"/>`;}
+  for(let lat=-2;lat>=-12;lat-=2){const [,y]=P(lat,0);grat+=`<line class="grat" x1="0" y1="${y}" x2="560" y2="${y}"/>`;}
+  const route=stops.map(s=>P(s.lat,s.lon)).map((p,i)=>(i?'L':'M')+p.join(' ')).join(' ');
+  const st=stops.map((s,i)=>{const[x,y]=P(s.lat,s.lon);const left=s.id!=='tpc';
+    return `<g class="stop" tabindex="0" role="button" data-stop="${s.id}" aria-label="${s.name}, ${s.city}">
+      <circle class="pulse" cx="${x}" cy="${y}" r="7" style="animation-delay:${i*.5}s"/><circle class="dot" cx="${x}" cy="${y}" r="7"/>
+      <text x="${left?x-12:x+12}" y="${y+4}" text-anchor="${left?'end':'start'}">${s.city.toUpperCase()}</text></g>`;}).join('');
+  $('#map').innerHTML=`<svg viewBox="0 0 560 560" role="img" aria-label="Map of Tanzania with Golf Tour stops">${grat}<polygon class="land" points="${pts}"/><polygon class="lake" points="${lk}"/><path class="route" d="${route}"/>${st}
+    <text x="${P(-1.6,32.4)[0]}" y="${P(-1.6,32.4)[1]}" fill="rgba(255,255,255,.4)" font-family="JetBrains Mono" font-size="9" text-anchor="middle">L. VICTORIA</text>
+    <text x="${P(-3.07,37.35)[0]+14}" y="${P(-3.07,37.35)[1]-14}" fill="var(--gold-soft)" font-family="JetBrains Mono" font-size="10">▲ KILIMANJARO</text></svg>`;
+  $('#stopList').innerHTML=stops.map(s=>`<button data-stop="${s.id}" aria-pressed="false">${s.city}</button>`).join('');
+}
+function selectStop(id){
+  const s=stops.find(x=>x.id===id);
+  $$('.stop').forEach(g=>g.classList.toggle('active',g.dataset.stop===id));
+  $$('#stopList button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stop===id));
+  const ph=s.img?`<figure class="photo stop-photo"><img src="${s.img}" alt="${s.imgAlt}">${s.imgCap?`<figcaption>${s.imgCap}</figcaption>`:''}</figure>`:'';
+  $('#stopCard').innerHTML=`${ph}<div class="k">${s.role}</div><h3>${s.name}</h3><p style="opacity:.8">${s.note}</p>
+    <dl><dt>Location</dt><dd>${s.city}</dd><dt>Course</dt><dd>${s.holes}</dd><dt>Coordinates</dt><dd class="mono">${Math.abs(s.lat).toFixed(2)}°S ${s.lon.toFixed(2)}°E</dd></dl>
+    <button class="btn btn-gold" data-tour-notify>Get Tour dates for 2027</button>`;
+}
+renderMap(); selectStop('kgwe');
+$('#map').addEventListener('click',e=>{const g=e.target.closest('[data-stop]'); if(g) selectStop(g.dataset.stop);});
+$('#map').addEventListener('keydown',e=>{const g=e.target.closest('[data-stop]'); if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selectStop(g.dataset.stop);}});
+$('#stopList').addEventListener('click',e=>{const b=e.target.closest('[data-stop]'); if(b) selectStop(b.dataset.stop);});
+$('#stopCard').addEventListener('click',e=>{if(e.target.closest('[data-tour-notify]')) toast('You\'re on the list for the 2027 Golf Tour.');});
+
+/* ---------- intro booking ---------- */
+const PRICE=30000; let size=1, chosen=null;
+(function(){
+  const d=new Date(); d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));
+  let h=''; for(let i=0;i<4;i++){const x=new Date(d); x.setDate(d.getDate()+i*7);
+    const iso=x.toISOString().slice(0,10); const left=[6,2,9,4][i];
+    h+=`<button type="button" data-d="${iso}" aria-pressed="${i===0}">${x.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}<small>7:00 am · ${left} spots left</small></button>`;}
+  $('#dateChips').innerHTML=h; chosen=d.toISOString().slice(0,10);
+})();
+$('#dateChips').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; chosen=b.dataset.d; $$('#dateChips button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+const upd=()=>{$('#size').textContent=size;$('#bookTotal').textContent=fmt(PRICE*size);};
+$('#minus').addEventListener('click',()=>{size=Math.max(1,size-1);upd();});
+$('#plus').addEventListener('click',()=>{size=Math.min(8,size+1);upd();});
+$('#bookForm').addEventListener('submit',e=>{e.preventDefault();
+  openReg(null,{custom:true,name:'Intro session',venue:'TPDF Lugalo Golf Club',fee:PRICE*size,qty:size,when:niceDate(chosen)+' · 7:00 am'});});
+
+/* ---------- shop ---------- */
+const icon={
+  set:'<svg viewBox="0 0 64 64"><rect x="22" y="20" width="20" height="38" rx="6" fill="#0F2A1F"/><rect x="22" y="20" width="20" height="8" rx="3" fill="#C99A2E"/><path d="M26 20 24 4M32 20V2M38 20l3-15" stroke="#53665C" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="4" r="3" fill="#2F6B3A"/><circle cx="32" cy="3" r="3" fill="#2F6B3A"/><circle cx="41" cy="5" r="3" fill="#2F6B3A"/></svg>',
+  balls:'<svg viewBox="0 0 64 64"><circle cx="22" cy="38" r="13" fill="#fff" stroke="#0F2A1F" stroke-width="2"/><circle cx="42" cy="38" r="13" fill="#fff" stroke="#0F2A1F" stroke-width="2"/><circle cx="32" cy="22" r="13" fill="#fff" stroke="#0F2A1F" stroke-width="2"/><g fill="#cfd8d3"><circle cx="28" cy="20" r="1.5"/><circle cx="34" cy="18" r="1.5"/><circle cx="36" cy="25" r="1.5"/><circle cx="30" cy="26" r="1.5"/></g></svg>',
+  glove:'<svg viewBox="0 0 64 64"><path d="M20 58V30l-4-10a3 3 0 0 1 5-3l5 9V8a3 3 0 0 1 6 0v16V6a3 3 0 0 1 6 0v18V9a3 3 0 0 1 6 0v17-11a3 3 0 0 1 6 0v25c0 10-6 18-16 18z" fill="#fff" stroke="#0F2A1F" stroke-width="2"/><rect x="20" y="50" width="24" height="8" fill="#C99A2E"/></svg>',
+  cap:'<svg viewBox="0 0 64 64"><path d="M10 40c0-16 10-26 24-26s20 10 20 22z" fill="#2F6B3A"/><path d="M8 40h50c4 0 4 6 0 6H14c-6 0-8-6-6-6z" fill="#0F2A1F"/><circle cx="34" cy="14" r="3" fill="#C99A2E"/><path d="M26 28c4-3 10-3 14 0" stroke="#C99A2E" stroke-width="2.5" fill="none"/></svg>'
+};
+const products=[
+  {k:'set',n:'Starter half-set',d:'Driver, hybrid, irons and putter. Made for your first season.',p:450000},
+  {k:'balls',n:'Golf balls · 12',d:'Durable distance balls for practice and play.',p:45000},
+  {k:'glove',n:'Golf glove',d:'Soft leather grip. Ladies and men\'s sizes.',p:25000},
+  {k:'cap',n:'Golf Tanzania cap',d:'Official cap. Wear it at the next tournament.',p:35000}
+];
+$('#shopGrid').innerHTML=products.map(p=>`<article class="item reveal"><div class="pic">${icon[p.k]}</div><div class="body"><h4>${p.n}</h4><p>${p.d}</p><div class="foot"><span class="price">${fmt(p.p)}</span><button class="btn btn-ink" data-buy="${p.n}">Order</button></div></div></article>`).join('');
+$('#shopGrid').addEventListener('click',e=>{const b=e.target.closest('[data-buy]'); if(!b) return; const p=products.find(x=>x.n===b.dataset.buy);
+  openReg(null,{custom:true,name:p.n,venue:'Collect at your next event',fee:p.p,when:'Ready in 2 days'});});
+
+/* ---------- partner form ---------- */
+$('#partnerForm').addEventListener('submit',e=>{e.preventDefault(); let ok=true;
+  ['pCo','pName','pTel'].forEach(id=>{const i=$('#'+id); const bad=!i.value.trim(); i.parentElement.classList.toggle('bad',bad); if(bad) ok=false;});
+  if(ok){ toast('Enquiry sent. The Golf Tanzania team will reply within 2 working days.'); e.target.reset(); }});
+
+/* ---------- reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+</script>
+
+<!-- ================= 3D HERO ================= -->
+<script type="module">
+import * as THREE from 'three';
+
+const canvas=document.getElementById('scene');
+const hero=document.querySelector('.hero');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small=innerWidth<720;
+
+let renderer;
+try{ renderer=new THREE.WebGLRenderer({canvas,antialias:!small,alpha:true,powerPreference:'high-performance'}); }
+catch(e){ canvas.remove(); throw e; }  // CSS sky gradient stays as fallback
+renderer.setPixelRatio(Math.min(devicePixelRatio, small?1.5:2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=!small;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0xEEDFC3, 90, 430);
+
+const camera=new THREE.PerspectiveCamera(small?55:42,1,0.5,1200);
+
+/* ---- noise ---- */
+function hash(x,y){ const s=Math.sin(x*127.1+y*311.7)*43758.5453; return s-Math.floor(s); }
+function vnoise(x,y){ const xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi;
+  const u=xf*xf*(3-2*xf), v=yf*yf*(3-2*yf);
+  const a=hash(xi,yi), b=hash(xi+1,yi), c=hash(xi,yi+1), d=hash(xi+1,yi+1);
+  return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v; }
+function fbm(x,y){ let f=0,a=.5; for(let i=0;i<4;i++){ f+=a*vnoise(x,y); x*=2.03; y*=2.03; a*=.5; } return f; }
+const smooth=(a,b,x)=>{ const t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); };
+
+/* ---- hole layout ---- */
+const cx=z=>Math.sin(z*0.045)*9;           // fairway centreline
+const TEE={z:58}, GREEN={z:-30};
+const gx=cx(GREEN.z);
+const bunkers=[[gx+7.5,GREEN.z+3,3.2],[gx-6,GREEN.z+8,2.6],[cx(10)+8,10,3.5]];
+
+function mountain(x,z){
+  // Kibo: broad, flat-topped; Mawenzi: smaller jagged shoulder
+  const d1=Math.hypot(x+40,(z+215)*1.1);
+  let m=Math.pow(Math.max(0,1-d1/150),1.7)*82; m=Math.min(m,66)+(m>60?fbm(x*.08,z*.08)*3:0);
+  const d2=Math.hypot(x-35,z+200);
+  m=Math.max(m,Math.pow(Math.max(0,1-d2/55),1.4)*50*(0.8+fbm(x*.2,z*.2)*.5));
+  return m;
+}
+function height(x,z){
+  let h=(fbm(x*0.022+3,z*0.022)-0.45)*9;
+  const d=Math.abs(x-cx(z));
+  const corridor=smooth(-55,-40,z)*(1-smooth(66,76,z));
+  const fw=(1-smooth(9,19,d))*corridor;
+  h=h*(1-fw)+(fbm(x*.05,z*.05)-.5)*1.2*fw;
+  const gd=Math.hypot(x-gx,z-GREEN.z);
+  h-=(1-smooth(0,9,gd))*0.4;
+  for(const [bx,bz,r] of bunkers){ const bd=Math.hypot(x-bx,z-bz); h-=(1-smooth(r*.6,r,bd))*0.7; }
+  h+=mountain(x,z);
+  return h;
+}
+function surface(x,z){
+  const d=Math.abs(x-cx(z)), gd=Math.hypot(x-gx,z-GREEN.z);
+  const corridor=z>-45&&z<68;
+  for(const [bx,bz,r] of bunkers) if(Math.hypot(x-bx,z-bz)<r) return 'sand';
+  if(gd<7.5) return 'green';
+  if(Math.abs(z-TEE.z)<3 && d<3.5) return 'tee';
+  if(corridor && d<9) return 'fairway';
+  if(corridor && d<13) return 'first';
+  return 'rough';
+}
+
+/* ---- terrain ---- */
+const SIZE=560, SEG=small?150:220;
+const geo=new THREE.PlaneGeometry(SIZE,SIZE,SEG,SEG); geo.rotateX(-Math.PI/2); geo.translate(0,0,-110);
+const pos=geo.attributes.position, col=new Float32Array(pos.count*3), c=new THREE.Color();
+const C={fair1:new THREE.Color('#5FA83B'),fair2:new THREE.Color('#529A33'),green:new THREE.Color('#7DC24E'),tee:new THREE.Color('#6DB443'),
+  first:new THREE.Color('#4B8A2F'),sand:new THREE.Color('#E6CF95'),dry:new THREE.Color('#A7A15A'),bush:new THREE.Color('#5E7F35'),
+  rock:new THREE.Color('#7C6E5C'),forest:new THREE.Color('#3E6630'),snow:new THREE.Color('#F7F7F2')};
+for(let i=0;i<pos.count;i++){
+  const x=pos.getX(i), z=pos.getZ(i), y=height(x,z); pos.setY(i,y);
+  const m=mountain(x,z), s=surface(x,z);
+  if(m>57) c.copy(C.snow);
+  else if(m>30) c.copy(C.rock).lerp(C.snow,smooth(48,57,m)*0.6);
+  else if(m>8) c.copy(C.forest).lerp(C.rock,smooth(12,30,m));
+  else if(s==='green') c.copy(C.green);
+  else if(s==='sand') c.copy(C.sand);
+  else if(s==='tee') c.copy(C.tee);
+  else if(s==='fairway') c.copy(Math.floor((z+400)/6)%2?C.fair1:C.fair2);   // mowing stripes
+  else if(s==='first') c.copy(C.first);
+  else c.copy(C.dry).lerp(C.bush,fbm(x*.06,z*.06));
+  col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b;
+}
+geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+geo.computeVertexNormals();
+const terrain=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.95}));
+terrain.receiveShadow=true; scene.add(terrain);
+
+/* ---- lights ---- */
+scene.add(new THREE.HemisphereLight(0xD6ECFF,0x6B5A3A,1.15));
+const sun=new THREE.DirectionalLight(0xFFDCA8,2.6);
+sun.position.set(-70,60,30); sun.target.position.set(0,0,0);
+sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,near:1,far:260});
+scene.add(sun,sun.target);
+
+/* ---- acacia trees (instanced) ---- */
+const N=small?60:110;
+const trunkG=new THREE.CylinderGeometry(.22,.35,1,5); trunkG.translate(0,.5,0);
+const crownG=new THREE.CylinderGeometry(1,.75,.32,8); // flat umbrella crown
+const trunks=new THREE.InstancedMesh(trunkG,new THREE.MeshStandardMaterial({color:0x5a4330,flatShading:true}),N);
+const crowns=new THREE.InstancedMesh(crownG,new THREE.MeshStandardMaterial({color:0x4C7A34,flatShading:true,roughness:.9}),N);
+trunks.castShadow=crowns.castShadow=true;
+const o=new THREE.Object3D(); let placed=0, tries=0;
+while(placed<N && tries<4000){ tries++;
+  const x=(hash(tries,1)-.5)*300, z=-150+hash(tries,2)*240;
+  if(z>-50&&z<75&&Math.abs(x-cx(z))<17) continue;
+  if(mountain(x,z)>4) continue;
+  if(Math.hypot(x-10,z-95)<25) continue;  // keep camera clear
+  const y=height(x,z), s=.8+hash(tries,3)*.9, th=3.2*s;
+  o.position.set(x,y,z); o.rotation.set(0,hash(tries,4)*6,0); o.scale.set(1,th,1); o.updateMatrix(); trunks.setMatrixAt(placed,o.matrix);
+  o.position.set(x,y+th,z); o.scale.set(3.4*s,1.3*s,3.4*s); o.updateMatrix(); crowns.setMatrixAt(placed,o.matrix);
+  placed++;
+}
+trunks.count=crowns.count=placed; scene.add(trunks,crowns);
+
+/* ---- pin & flag ---- */
+const gy=height(gx,GREEN.z);
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,6,6),new THREE.MeshStandardMaterial({color:0xffffff}));
+pole.position.set(gx,gy+3,GREEN.z); pole.castShadow=true; scene.add(pole);
+const flagG=new THREE.PlaneGeometry(2.6,1.6,12,4); flagG.translate(1.3,0,0);
+const flagBase=flagG.attributes.position.array.slice();
+const flag=new THREE.Mesh(flagG,new THREE.MeshStandardMaterial({color:0xC99A2E,side:THREE.DoubleSide,flatShading:true}));
+flag.position.set(gx,gy+5.1,GREEN.z); flag.castShadow=true; scene.add(flag);
+const cup=new THREE.Mesh(new THREE.CircleGeometry(.45,16),new THREE.MeshBasicMaterial({color:0x111111}));
+cup.rotation.x=-Math.PI/2; cup.position.set(gx+.6,gy+.03,GREEN.z+.4); scene.add(cup);
+
+/* ---- tee markers ---- */
+const tx=cx(TEE.z), ty=height(tx,TEE.z);
+for(const dx of [-2.4,2.4]){ const m=new THREE.Mesh(new THREE.SphereGeometry(.22,8,6),new THREE.MeshStandardMaterial({color:0xffffff})); m.position.set(tx+dx,ty+.3,TEE.z-1); scene.add(m); }
+
+/* ---- ball + trail ---- */
+const ball=new THREE.Mesh(new THREE.IcosahedronGeometry(.55,2),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.4,flatShading:true}));
+ball.castShadow=true; scene.add(ball);
+const TRAIL=90, trailPos=new Float32Array(TRAIL*3);
+const trailGeo=new THREE.BufferGeometry(); trailGeo.setAttribute('position',new THREE.BufferAttribute(trailPos,3)); trailGeo.setDrawRange(0,0);
+const trail=new THREE.Line(trailGeo,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.7}));
+trail.frustumCulled=false; scene.add(trail);
+let trailN=0;
+
+const start=new THREE.Vector3(tx,ty+.55,TEE.z);
+const land=new THREE.Vector3(gx+2.8,0,GREEN.z+6); land.y=height(land.x,land.z)+.55;
+const rest=new THREE.Vector3(gx+1.1,0,GREEN.z+1.2); rest.y=height(rest.x,rest.z)+.55;
+const pin=new THREE.Vector3(gx,gy,GREEN.z);
+ball.position.copy(start);
+
+let shotT=-1; const FLIGHT=2.4, ROLL=1.3;
+function shoot(){ shotT=0; trailN=0; trailGeo.setDrawRange(0,0); }
+document.getElementById('shotBtn').addEventListener('click',()=>{ if(reduced){ ball.position.copy(rest); updHud(); render(); } else shoot(); });
+
+const yardsEl=document.getElementById('yards');
+const updHud=()=>{ yardsEl.textContent=Math.max(0,Math.round(ball.position.distanceTo(pin)*2.9)); };
+
+/* ---- camera ---- */
+const camBase=new THREE.Vector3(14,11,96), lookBase=new THREE.Vector3(-6,6,-60);
+const look=lookBase.clone(); let mx=0,my=0, sy=0;
+addEventListener('pointermove',e=>{ mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5; },{passive:true});
+addEventListener('scroll',()=>{ sy=Math.min(1,scrollY/innerHeight); },{passive:true});
+
+function resize(){ const w=hero.clientWidth,h=hero.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+addEventListener('resize',resize); resize();
+
+/* ---- loop ---- */
+let visible=true; new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(hero);
+const clock=new THREE.Clock(); let t=0;
+function render(){ renderer.render(scene,camera); }
+function frame(){
+  requestAnimationFrame(frame);
+  if(!visible || document.hidden) { clock.getDelta(); return; }
+  const dt=Math.min(clock.getDelta(),.05); t+=dt;
+
+  // flag wave
+  const fa=flagG.attributes.position;
+  for(let i=0;i<fa.count;i++){ const x=flagBase[i*3]; fa.setZ(i,Math.sin(x*2.2-t*5)*.22*(x/2.6)); }
+  fa.needsUpdate=true; flagG.computeVertexNormals();
+
+  // ball flight
+  if(shotT>=0){
+    shotT+=dt;
+    if(shotT<FLIGHT){
+      const k=shotT/FLIGHT;
+      ball.position.lerpVectors(start,land,k); ball.position.y+=Math.sin(Math.PI*k)*26*(1-k*.25);
+      if(trailN<TRAIL){ trailPos.set([ball.position.x,ball.position.y,ball.position.z],trailN*3); trailN++; trailGeo.setDrawRange(0,trailN); trailGeo.attributes.position.needsUpdate=true; }
+    }else if(shotT<FLIGHT+ROLL){
+      const k=(shotT-FLIGHT)/ROLL, e=1-Math.pow(1-k,3);
+      ball.position.lerpVectors(land,rest,e); ball.position.y+=Math.abs(Math.sin(k*Math.PI*2))*.6*(1-k);
+      ball.rotation.x-=dt*8*(1-k);
+    }else{ ball.position.copy(rest); shotT=-1; }
+    trail.material.opacity=shotT<0?0:.7;
+    updHud();
+  }
+
+  // camera: gentle drift + mouse parallax + rise on scroll + follow the ball a little
+  const follow=shotT>=0?.35:0;
+  camera.position.set(
+    camBase.x+Math.sin(t*.08)*4+mx*8,
+    camBase.y-my*3+sy*18,
+    camBase.z-sy*20
+  );
+  const tgt=lookBase.clone().lerp(ball.position,follow);
+  look.lerp(tgt,.04); camera.lookAt(look);
+  render();
+}
+if(reduced){ camera.position.copy(camBase); camera.lookAt(lookBase); render(); }
+else { frame(); setTimeout(shoot,900); }
+</script>
+</body>
+</html>
